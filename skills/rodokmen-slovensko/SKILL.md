@@ -102,6 +102,9 @@ viac manželstiev). Nástroje sú v `tools/` tohto skillu, web stránky vo `web/
   stranu; šípka vpravo = 2. strana. Medzi stránkami aspoň 10 s. Hľadať podľa mena Slovakiana nevie – zúž ulicu
   (rodinné spomienky, adresy z dokladov; ulice sa premenovávali, hlavne 1939) a prejdi jej domy.
   Do `tools/slusne.py` pridaj `"slovakiana.sk": (10.0, 10.0)` do LIMITY a `content.slovakiana.sk` do ZAKAZ.
+- **Prvý objekt obce na Slovakiane = „Prehľad sčítacieho obvodu“** – zoznam čísel domov s menami majiteľov. Podľa neho
+  nájdeš rovno hárok domu, netreba listovať všetky hárky. Sčítania 1939 a 1940 sú na Slovakiane len začiernené
+  (osobné údaje skryté), nezačiernenú kópiu dáva SNA na žiadosť. Podľa hlásenia #161 v sarsonj/rodokmen-skill.
 - **Web po slovensky:** prepínač SK/CZ – `reference/web_jazyk.md`. **Strom s rozbaľovaním vetiev:** `web/strom.astro`.
 
 ## 7. Iné slovenské zdroje
@@ -122,6 +125,12 @@ viac manželstiev). Nástroje sú v `tools/` tohto skillu, web stránky vo `web/
 - **Ulice** sa premenovávali (napr. Hlinkova → Stalinova → …) – adresu v dokumente porovnaj s dobou.
 - **Vojnové obete 2. sv. v.**: Vojenský historický archív Bratislava, VÚA Praha (kartotéka), miestne pamätníky.
 - **Sčítania**: Sáros 1869 (FS katalóg), uhorské súpisy.
+- **Uhorské súpisy 1715, 1720 a 1828 – zadarmo, bez FamilySearch**: databázy Maďarského národného archívu
+  https://adatbazisokonline.mnl.gov.hu („Az 1715. / 1720. / 1828. évi országos összeírás“). 1715/1720 = mená
+  daňovníkov prepísané na karte obce, hľadá sa podľa priezviska; 1828 (Conscriptio regnicolaris, MNL OL N 26) = len
+  snímky po obciach, hľadať podľa **starého maďarského názvu obce** (`reference/slovnik.md`). Súpis uvádza len hlavy
+  domácností (poplatníkov), nie ženy a deti – je to stopa, kde rod žil, nie doklad príbuzenstva. Snímky len konkrétne,
+  sťahovanie cez `tools/slusne.py`. Podľa hlásenia #161 v sarsonj/rodokmen-skill (mhaluska).
 
 ## 7b. Šetrenie tokenov
 - **Čitateľ matrík na Haiku:** skopíruj `agents/rodokmen-ctenar.md` do `<projekt>/.claude/agents/` (po reštarte Claude Code
