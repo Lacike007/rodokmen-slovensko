@@ -146,6 +146,10 @@ viac manželstiev). Nástroje sú v `tools/` tohto skillu, web stránky vo `web/
   archíve smie mať naraz len jeden pomocník.
 - **Po dokončení vetvy** zapíš STAV a denník, ulož a navrhni používateľovi `/clear` – dlhá konverzácia míňa najviac.
 - **Fara obce v Čechách (Litoměřický kraj):** lexikón SOA Litoměřice jedným dopytom (skill rodokmen, `reference/metodika.md`).
+- **Paralelne cez viac archívov:** na jeden archív naraz len jeden sťahujúci (prehliadač alebo skript), ale rôzne archívy
+  môžu bežať súčasne (napr. FamilySearch v jednom okne a český archív na druhom stroji). Snímky z disku čítaj viacerými
+  čitateľmi naraz, každý iná vetva. Pred sťahovaním pozri, či snímku už nemáš (mezipaměť, `pracovni/`) – v stiahnutých
+  knihách sa pri ďalšej vetve objavia nové mená (kmotri, svedkovia, rodičia nevest).
 
 ## 8. Súkromie
 Žiadosti, kontakty, skeny dokladov a snímky hrobov nikdy do gitu ani na web. Nemanželský pôvod, choroby,
