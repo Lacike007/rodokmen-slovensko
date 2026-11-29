@@ -121,6 +121,10 @@ viac manželstiev). Nástroje sú v `tools/` tohto skillu, web stránky vo `web/
   - detail hrobu `/hrob/<id>` = všetci pochovaní v hrobe a miesto na mape; cintoríny v obci `/hladaj?s=<obec alebo PSČ>`.
   - Dátum úmrtia veď ako „podľa Virtuálne cintoríny“ (stav `prob`), kým ho nepotvrdí matrika alebo úmrtný list.
   - Podľa forku jozefizso/rodokmen-skill (MIT).
+  - **Nástroj bez prehliadača:** `tools/cintorin.py hladaj "Priezvisko"` (aj `"J Novak"`, `--rodne` = aj podľa rodného
+    priezviska) → cintoríny s počtom nájdených a odkazy `/zosnuli/…` pre používateľa; `tools/cintorin.py cintoriny "Obec"`
+    → cintoríny v obci. Načíta len `/hladajz` a `/hladaj` (robots.txt ich nezakazuje), ide cez brzdu, výsledok uloží do
+    `pracovni/cintorin/`. Do `tools/slusne.py` pridaj `"virtualnycintorin.sk": (5.0, 5.0)` do LIMITY.
 - **Noviny** (parte, nehody): Štátna vedecká knižnica (Prešov, Košice, B. Bystrica), digitálna knižnica Slovakiana.
 - **Ulice** sa premenovávali (napr. Hlinkova → Stalinova → …) – adresu v dokumente porovnaj s dobou.
 - **Vojnové obete 2. sv. v.**: Vojenský historický archív Bratislava, VÚA Praha (kartotéka), miestne pamätníky.
