@@ -12,6 +12,7 @@ tento doplnok pridáva to, čo treba pre **predkov zo Slovenska a bývalého Uho
 - **rodinné doklady** (rodné, sobášne, úmrtné, domovské listy) – čo z ktorého vyťažiť
 - **strom potomkov a strom predpokladov** pre rodinu – web, PDF na tlač, veľký obrázok na tablet
 - **sčítanie ľudu 1930** zo Slovakiany – index hárkov obce podľa ulice a čísla domu (`tools/slovakiana.py`)
+- **Virtuálne cintoríny** – vyhľadanie zosnulých podľa mena a cintorínov obce (`tools/cintorin.py`); detail hrobu otvára človek sám
 - **web po slovensky** – prepínač SK/CZ v hlavičke rodinného webu, strom s rozbaľovaním vetiev
 
 ## Inštalácia
