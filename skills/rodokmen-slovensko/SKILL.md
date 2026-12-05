@@ -187,3 +187,8 @@ príčiny smrti a žijúci ľudia – na web len so súhlasom (`kontrola.py` hl�
   pauzy vracia 429 (blokácia hodiny; raz po vypršaní hneď 503 a ďalších 8 h). Sťahuj po jednej snímke s pauzou ≥ 10 s,
   po blokácii začni jednou snímkou. Aplikácia badateľne blokuje už po 25–100 rýchlych krokoch a hlási to stránkou „!“
   s HTTP 200 – kontroluj obsah, nie stavový kód; po blokácii 35 minút nič.
+- **Stránky Kalendár a Mená po slovensky** (z forku xkraust/rodokmen-skill, pôvodne PR #238 hlavného skillu, autor arcao):
+  `web/kalendar.astro` a `web/mena.astro` skopíruj do `web/src/pages/`, `web/zivoty.js` do `web/src/lib/` a do menu
+  v `web/src/layouts/Base.astro` pridaj `['/mena/', 'Mená'], ['/kalendar/', 'Kalendár']`. Kalendár ukazuje narodenia,
+  krsty, svadby, úmrtia a pohreby predkov podľa dňa v roku (len presné dátumy, bez žijúcich); rozumie aj slovenským
+  faktom „* (krst) …“, „† (pochovaný) …“. Mená = ktoré krstné mená sa v rodoch dedia.
