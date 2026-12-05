@@ -154,3 +154,36 @@ viac manželstiev). Nástroje sú v `tools/` tohto skillu, web stránky vo `web/
 ## 8. Súkromie
 Žiadosti, kontakty, skeny dokladov a snímky hrobov nikdy do gitu ani na web. Nemanželský pôvod, choroby,
 príčiny smrti a žijúci ľudia – na web len so súhlasom (`kontrola.py` hlási CITLIVÉ).
+
+## 9. Doplnky z forkov hlavného skillu (12/2026, MIT)
+- **Hroby bez prehliadača – `tools/cintoriny.py`** (portál cintoriny.sk; z forku dano6/rodokmen-skill, pôvodne PR #117
+  hlavného skillu): `hledat --prijmeni P [--rodne R] [--jmeno J] [--obec O] [--umrti-od X --umrti-do X]` → meno, narodenie,
+  úmrtie, cintorín, `hrob <cintorín>:<hrob>`; `hrob <cintorín>:<hrob>` → sektor, rad, číslo a **všetci uložení v hrobe**;
+  `hrbitovy "Obec"` → či je obec zapojená (veľké mestá áno, malé obce často nie). Hľadá od začiatku slova, bez diakritiky.
+  Ide cez brzdu `slusne.py`; len konkrétne mená, žiadne prechádzanie celých cintorínov. Dátum 1. 1. býva zástupný
+  (správa poznala len rok), dátum úmrtia sa môže líšiť od matriky (býva tam aj deň pohrebu). Je to evidencia správy
+  cintorína, nie matrika → stav `prob`; hodí sa na to, **na ktorej matrike a v ktorom roku žiadať úmrtný list** a kto
+  leží spolu (manželia, deti). Pri osobe, ktorej úmrtie archív ani matrika miesta narodenia nemá, skús mesto, kde žili deti.
+- **Staršie uhorské pramene** (z forku peter-pfeifer/ck-pedigree):
+  - MNL AdatbázisokOnline – **desiatkové súpisy E 159** (asi 1530–1700) a **dikálne súpisy E 158** (1536–1707) sú online
+    len ako katalóg (župa, obec, rok, signatúra), **bez mien a snímok**; kópiu treba objednať v MNL OL podľa signatúry.
+    Hľadaj maďarský názov obce alebo župy. Turecké súpisy („Oszmán összeírások“) majú len počty domácností; s menami
+    vyšli niektoré knižne (Hungaricana Könyvtár – hľadanie v zväzku poľom „Keresés ebben a kötetben“).
+  - Súpis 1828 má v MNL AI prepis a fulltext mien – nález vždy over na snímke (zamieňa podobné mená).
+  - Hungaricana „Királyi Könyvek“ / Illésy – rýchla kontrola, či bol rod v župe zemiansky. Hungaricana odmieta
+    automatické sťahovanie (403) – otváraj v prehliadači.
+  - **Štátne archívy SR písomné genealogické rešerše nerobia** – ponúknu študovňu; úzky dotaz na jeden zápis niekedy
+    vybavia. Stoličné (župné) súpisy a súpisy miest sú len v archíve (fondy žúp a miest).
+  - **Kataster** (kataster.skgeodesy.sk/eskn-portal → Fyzické osoby): vlastníci podľa presného priezviska v katastrálnom
+    území – dnešný stav, často žijúci ľudia (zapisuj len meno a rok); historické vložky online nie sú.
+  - **Evanjelici pred 1783** bývajú zapísaní v rímskokatolíckej knihe; kalvínske fary zapisovali úmrtia svojich veriacich
+    aj z filiálok – úmrtie kalvína hľadaj v reformovanej fare.
+- **Berní rula 1654 (české vetvy) – `tools/bernirula.py`** (z forku miloslavPansky/rodokmen-skill): fulltext tlačenej
+  edície a generálneho registra v Krameriu NK ČR, len úryvky z verejného vyhľadávania, cez brzdu a medzipamäť.
+  `obec "<Obec>" "<filter>"` vypíše hospodárov vsi (filter = panstvo alebo strana zväzku, keď je obcí toho mena viac);
+  `hledej '<výraz>' GR`, `davka <súbor>`. Skratka pred stranou = kraj (Li Litoměřický, Bo Boleslavský, Sl Slánský…).
+  OCR komolí mená a nie každá obec sa nájde (skús iný tvar názvu). Je to stopa, kde priezvisko v roku 1654 bolo – nie doklad.
+- **SOA Litoměřice** (z forku mplisek/rodokmen-skill): obrázkový server `images.soalitomerice.cz` po sérii snímok bez
+  pauzy vracia 429 (blokácia hodiny; raz po vypršaní hneď 503 a ďalších 8 h). Sťahuj po jednej snímke s pauzou ≥ 10 s,
+  po blokácii začni jednou snímkou. Aplikácia badateľne blokuje už po 25–100 rýchlych krokoch a hlási to stránkou „!“
+  s HTTP 200 – kontroluj obsah, nie stavový kód; po blokácii 35 minút nič.
